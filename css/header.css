@@ -1,0 +1,321 @@
+/* full_menu 시작 */
+.full_menu {
+    width: 100%;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    right: 0;
+    background-color: #fff;
+    transform: translatex(100%); 
+    transition: transform .5s ease; 
+    z-index: 999;
+    overflow-y: auto;
+}
+
+.full_menu.active {
+    transform: translateX(0);
+}
+
+.full_header {
+    width: 100%;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border-bottom: 1px solid #ddd;
+}
+
+.full_logo {
+    position: absolute;
+    left: 200px;
+}
+
+.full_logo > a {
+    color: #002045;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.x_btn {
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    right: 200px;
+    font-size: 38px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.x_btn:hover {
+    transform: rotate(90deg);
+    color: #258bff;
+}
+
+.full_menu_wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin: 80px auto;
+}
+
+.full_menu_wrap > ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.full_menu_item {
+    border-bottom: 1px solid #ddd;
+}
+
+.full_menu_title {
+    width: 100%;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 28px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.full_menu_title::after {
+    content: "+";
+    font-size: 34px;
+    transition: .3s;
+}
+
+.full_menu_title.active {
+    color: #258bff;
+}
+
+.full_menu_title.active::after {
+    transform: rotate(45deg);
+}
+
+.full_subMenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .4s ease;
+}
+
+.full_subMenu.active {
+    max-height: 500px;
+}
+
+.full_subMenu > li {
+    border-top: 1px solid #f3f3f3;
+}
+
+.full_subMenu > li > a {
+    width: 100%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding-left: 40px;
+    font-size: 18px;
+    color: #555;
+    transition: .3s;
+}
+
+.full_subMenu > li > a:hover {
+    color: #258bff;
+    font-weight: 700;
+    padding-left: 55px;
+}
+
+/* 상단 헤더 시작 */
+#header {
+    width : 100%;
+    position: relative;
+}
+
+#header::before {
+    content: " ";
+    position: absolute;
+    top: 120px;
+    left: 0;
+    width: 100%;
+    height: 0;
+    background-color: #fff;
+    box-shadow: 0 5px 5px rgba(0,0,0,0.25);
+    z-index: 5;
+    transition: height .35s ease;
+}
+
+#header::after {
+    content: "";
+    position: absolute;
+    top: 120px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #ddd;
+    opacity: 0;
+    transition: .35s;
+    z-index: 6;
+}
+
+#header:hover::before {
+    height: 150px;
+}
+#header:hover::after {
+    opacity: 1;
+}
+
+.header_wrap {
+   width: 100%;
+   max-width: 1920px;
+   height: 120px;
+   display: flex;
+   margin: 0 auto;
+   justify-content: center;
+   align-items: center;
+   box-shadow: 0px 5px 5px rgba(0,0,0,0.25);
+}
+
+.header {
+    width : 1520px;
+    height: 100%;
+    display : flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+}
+
+.h_logo {
+    width : 200px;
+    height: 100px; 
+    position: absolute;
+    left : 0;
+}
+
+.h_logo > a {
+    width : 100%;
+    height: 100%;
+    display : flex;
+    justify-content: center;
+    align-items: center;
+    transition:  all .3s ease;
+}
+
+.h_logo > a > p {
+    font-size : 24px;
+    font-weight: 700;
+    color : #002045;
+    letter-spacing: -2.5%;
+}
+
+.h_logo > a:hover > p {
+    color: #258bff;
+}
+
+.menu_wrap {
+    width: 100%;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu_wrap > ul {
+    display: flex;
+    gap: 30px;
+}
+
+.menu {
+    font-size: 20;
+    letter-spacing: -5%;
+    position: relative;  /* 서브메뉴가 있을떄 꼭 넣어줘야하는 기능 */
+    z-index: 20;
+}
+
+.menu > a {
+    width: 120px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+    transition: .3s;
+}
+
+.menu:hover > a {
+    font-weight: bold;
+    color: #258bff;
+}
+
+.subMenu {
+    position: absolute;
+    top: 120px; /* 위에서 120px만큼 내리기 */
+    left: 50%; /* 왼쪽으로 50%를 밀어서 정중앙 */
+    transform: translate(-50%, -10px); /* 정확하게 정중앙 */
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0; 
+    visibility: hidden; /* visibility: hidden; 레이어 눈끄기 */
+    transition: all.35s ease;
+    z-index: 30;
+    justify-content: center;
+} 
+
+.subMenu > li {
+    width: 100%;
+}
+
+.subMenu > li > a {
+    width: 100%;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #555;
+    font-size: 16px;
+    transition: .3s;
+}
+
+.subMenu > li > a:hover {
+    color: #258bff;
+    font-weight: 700;
+}
+
+#header:hover .subMenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.bar_wrap {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 8px;
+    position: absolute;
+    right: 0 ;
+    cursor: pointer;
+}
+
+.bar {
+    width: 40px;
+    height: 4px;
+    background-color: #000;
+    transition: all .3s ease;
+}
+
+.bar_wrap:hover .bar {
+    background-color: #258bff;
+}
+
+.bar_wrap:hover .bar:nth-child(1) {
+    width: 10px;
+}
+
+.bar_wrap:hover .bar:nth-child(2) {
+    width: 25px;
+}
